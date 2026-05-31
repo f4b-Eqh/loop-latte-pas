@@ -1,0 +1,19 @@
+CATATAN PBO PROJECT LOOP & LATTE
+
+Project ini menggunakan pendekatan class/model sederhana di app.py:
+1. UserModel
+   - search()
+   - find_by_login()
+
+2. MenuModel
+   - search()
+
+3. TransactionModel
+   - search()
+
+Fungsi class tersebut dipakai untuk memisahkan logika data dari route Flask.
+Ini memperkuat sisi PBO dibanding semua query ditulis langsung di route.
+
+SQLite Trigger:
+- Nama trigger: trg_transaksi_insert
+- Fungsi: membuat log otomatis setiap transaksi baru masuk.

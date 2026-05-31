@@ -1,0 +1,29 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="panel glass form-panel">
+  <h1>{{ "Edit Menu" if menu else "Tambah Menu" }}</h1>
+  <form method="POST" enctype="multipart/form-data">
+    <label>Nama Menu</label>
+    <input name="nama" required value="{{ menu.nama if menu else '' }}">
+    <label>Kategori</label>
+    <select name="kategori">
+      {% for k in ["coffee","noncoffee","food","dessert"] %}
+      <option value="{{ k }}" {% if menu and menu.kategori==k %}selected{% endif %}>{{ k }}</option>
+      {% endfor %}
+    </select>
+    <label>Harga</label>
+    <input type="number" name="harga" required value="{{ menu.harga if menu else '' }}">
+    <label>Deskripsi</label>
+    <textarea name="deskripsi" required>{{ menu.deskripsi if menu else '' }}</textarea>
+    <label>Rating</label>
+    <input type="number" step="0.1" name="rating" value="{{ menu.rating if menu else '4.8' }}">
+    <label>Estimasi</label>
+    <input name="estimasi" value="{{ menu.estimasi if menu else '5 min' }}">
+    <label class="check"><input type="checkbox" name="best_seller" {% if menu and menu.best_seller %}checked{% endif %}> Best Seller</label>
+    <label>Upload Gambar</label>
+    <input type="file" name="gambar">
+    <button class="btn primary full">Simpan</button>
+  </form>
+</div>
+{% endblock %}

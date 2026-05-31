@@ -1,0 +1,38 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="panel glass">
+  <div class="panel-head">
+    <div>
+      <h1>Laporan Penjualan</h1>
+      <p>Total penjualan: <b>{{ total|rupiah }}</b></p>
+    </div>
+    <button onclick="window.print()" class="btn primary">Cetak Laporan</button>
+  </div>
+
+  <form method="GET" class="search-form">
+    <input name="q" value="{{ q or '' }}" placeholder="Cari kode, nama, meja, pembayaran, status, atau tanggal...">
+    <button class="btn primary">Cari</button>
+    <a class="btn" href="{{ url_for('laporan') }}">Reset</a>
+  </form>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Kode</th><th>Nama</th><th>Pembayaran</th><th>Status</th><th>Total</th><th>Tanggal</th><th>Aksi</th></tr>
+      {% for t in transaksi %}
+      <tr>
+        <td>{{ t.kode }}</td>
+        <td>{{ t.nama_pemesan }}</td>
+        <td>{{ t.metode_pembayaran }}</td>
+        <td>{{ t.status_pembayaran }}</td>
+        <td>{{ t.total|rupiah }}</td>
+        <td>{{ t.tanggal }}</td>
+        <td><a class="btn small" href="{{ url_for('struk', transaksi_id=t.id) }}">Struk</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7">Data transaksi tidak ditemukan.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

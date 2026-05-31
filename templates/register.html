@@ -1,0 +1,26 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="login-page">
+  <div class="login-card glass">
+    <div class="brand center">
+      <div class="logo">☕</div>
+      <div>
+        <h1>Loop & Latte</h1>
+        <small>Register User Biasa</small>
+      </div>
+    </div>
+    <h2>Registrasi</h2>
+    <form method="POST">
+      <label>Nama Lengkap</label>
+      <input name="nama" required placeholder="Nama kamu">
+      <label>Username</label>
+      <input name="username" required placeholder="Buat username">
+      <label>Password</label>
+      <input name="password" type="password" required placeholder="Buat password">
+      <button class="btn primary full">Daftar</button>
+    </form>
+    <a href="{{ url_for('login') }}" class="btn full">Kembali ke Login</a>
+  </div>
+</section>
+{% endblock %}

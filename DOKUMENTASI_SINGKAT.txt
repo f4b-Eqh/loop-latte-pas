@@ -1,0 +1,44 @@
+DOKUMENTASI SINGKAT PROJECT PAS - LOOP & LATTE
+
+1. Ketentuan Umum
+- Aplikasi berbasis web.
+- Backend menggunakan Python Flask.
+- Database menggunakan SQLite.
+- Frontend menggunakan HTML dan CSS vanilla.
+- Pengembangan dibantu AI.
+
+2. Role Pengguna
+- Super Admin: CRUD User, CRUD Menu, Transaksi, Laporan.
+- Admin: CRUD Menu, Transaksi, Laporan.
+- User Biasa: Pemesanan/Transaksi.
+
+3. Fitur Utama
+- Login leveling.
+- CRUD user.
+- CRUD menu.
+- Proses transaksi.
+- QRIS payment simulation.
+- Struk transaksi.
+- Laporan penjualan.
+- Dashboard.
+
+4. Struktur Database
+- users: menyimpan data akun dan role.
+- menu: menyimpan data menu cafe.
+- transaksi: menyimpan data transaksi utama.
+- transaksi_detail: menyimpan detail item transaksi.
+
+5. Pembagian Tugas Kelompok
+Anggota 1: Backend Flask, database SQLite, login role.
+Anggota 2: Frontend, UI/UX, tampilan responsive.
+Anggota 3: CRUD, transaksi, laporan, dokumentasi, testing.
+
+6. Cara Menjalankan
+pip install -r requirements.txt
+python app.py
+Buka http://127.0.0.1:5000
+
+7. Akun Demo
+superadmin / 12345
+admin / 12345
+user / 12345

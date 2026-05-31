@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <img src="{{ url_for('static', filename='assets/hero-cafe.jpg') }}" alt="Cafe">
+  <div class="hero-text">
+    <span>Premium Cafe System</span>
+    <h1>Loop & Latte</h1>
+    <p>Aplikasi web berbasis Python Flask, SQLite, CRUD, login leveling, dan transaksi cafe.</p>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat glass"><span>Total Menu</span><h3>{{ total_menu }}</h3></div>
+  <div class="stat glass"><span>Total User</span><h3>{{ total_user }}</h3></div>
+  <div class="stat glass"><span>Transaksi</span><h3>{{ total_transaksi }}</h3></div>
+  <div class="stat glass"><span>Penjualan</span><h3>{{ total_penjualan|rupiah }}</h3></div>
+</section>
+
+<section class="grid-2">
+  <div class="panel glass">
+    <div class="panel-head">
+      <h2>Menu Terbaru</h2>
+      {% if session.get("role") in ["super_admin","admin"] %}
+      <a class="btn small" href="{{ url_for('menu_tambah') }}">Tambah Menu</a>
+      {% endif %}
+    </div>
+    <div class="mini-list">
+      {% for m in menus[:5] %}
+      <div class="mini-item">
+        <img src="{{ url_for('static', filename=m.gambar) }}" onerror="this.src='{{ url_for('static', filename='assets/produk-placeholder.jpg') }}'">
+        <div><b>{{ m.nama }}</b><p>{{ m.harga|rupiah }}</p></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="panel glass">
+    <div class="panel-head">
+      <h2>Transaksi Terbaru</h2>
+      <a class="btn small" href="{{ url_for('laporan') }}">Lihat Laporan</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Kode</th><th>Nama</th><th>Total</th></tr>
+        {% for t in transaksi %}
+        <tr><td>{{ t.kode }}</td><td>{{ t.nama_pemesan }}</td><td>{{ t.total|rupiah }}</td></tr>
+        {% else %}
+        <tr><td colspan="3">Belum ada transaksi.</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

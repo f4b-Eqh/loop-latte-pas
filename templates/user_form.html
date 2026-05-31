@@ -1,0 +1,22 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="panel glass form-panel">
+  <h1>{{ "Edit User" if user else "Tambah User" }}</h1>
+  <form method="POST">
+    <label>Username</label>
+    <input name="username" required value="{{ user.username if user else '' }}">
+    <label>Password</label>
+    <input name="password" type="password" {% if not user %}required{% endif %} placeholder="{{ 'Kosongkan jika tidak diganti' if user else 'Masukkan password' }}">
+    <label>Nama</label>
+    <input name="nama" required value="{{ user.nama if user else '' }}">
+    <label>Role</label>
+    <select name="role">
+      {% for r in ["super_admin","admin","user"] %}
+      <option value="{{ r }}" {% if user and user.role==r %}selected{% endif %}>{{ r }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn primary full">Simpan</button>
+  </form>
+</div>
+{% endblock %}

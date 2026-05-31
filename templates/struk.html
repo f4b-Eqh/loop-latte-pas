@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="receipt glass">
+  <h1>Struk Loop & Latte</h1>
+  <div class="receipt-info">
+    <p><b>Kode:</b> {{ trx.kode }}</p>
+    <p><b>Nama:</b> {{ trx.nama_pemesan }}</p>
+    <p><b>Meja:</b> {{ trx.nomor_meja }}</p>
+    <p><b>Tipe:</b> {{ trx.tipe_pesanan }}</p>
+    <p><b>Pembayaran:</b> {{ trx.metode_pembayaran }}</p>
+    <p><b>Status:</b> {{ trx.status_pembayaran }}</p>
+    <p><b>Tanggal:</b> {{ trx.tanggal }}</p>
+  </div>
+
+  {% for d in detail %}
+  <div class="receipt-row">
+    <span>{{ d.nama_menu }} x {{ d.qty }}</span>
+    <b>{{ (d.harga*d.qty)|rupiah }}</b>
+  </div>
+  {% endfor %}
+
+  <div class="receipt-row"><span>Subtotal</span><b>{{ trx.subtotal|rupiah }}</b></div>
+  <div class="receipt-row"><span>Diskon</span><b>{{ trx.diskon|rupiah }}</b></div>
+  <div class="receipt-row"><span>Pajak</span><b>{{ trx.pajak|rupiah }}</b></div>
+  <div class="receipt-row total"><span>Total</span><b>{{ trx.total|rupiah }}</b></div>
+
+  {% if trx.metode_pembayaran == "QRIS" %}
+  <div class="qris center">
+    <h3>QRIS</h3>
+    <img src="{{ url_for('static', filename='assets/Qris.jpg') }}">
+  </div>
+  {% endif %}
+  <button onclick="window.print()" class="btn primary full">Cetak Struk</button>
+</div>
+{% endblock %}

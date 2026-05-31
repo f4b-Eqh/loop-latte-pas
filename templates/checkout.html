@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="section-title">
+  <span>Checkout</span>
+  <h1>Konfirmasi Transaksi</h1>
+</div>
+
+<form method="POST" action="{{ url_for('simpan_transaksi') }}" class="checkout-grid">
+  <div class="panel glass">
+    <h2>Item Pesanan</h2>
+    {% for item in items %}
+    <div class="cart-row">
+      <img src="{{ url_for('static', filename=item.menu.gambar) }}">
+      <div>
+        <b>{{ item.menu.nama }}</b>
+        <p>{{ item.menu.harga|rupiah }} x {{ item.qty }}</p>
+      </div>
+      <strong>{{ item.line_total|rupiah }}</strong>
+      <input type="hidden" name="menu_id" value="{{ item.menu.id }}">
+      <input type="hidden" name="qty" value="{{ item.qty }}">
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="panel glass">
+    <h2>Pembayaran</h2>
+    <label>Nama Pemesan</label>
+    <input name="nama_pemesan" required>
+    <label>Nomor Meja</label>
+    <input name="nomor_meja" required>
+    <label>Tipe Pesanan</label>
+    <select name="tipe_pesanan">
+      <option>Dine In</option>
+      <option>Take Away</option>
+    </select>
+    <label>Metode Pembayaran</label>
+    <select name="metode_pembayaran" id="metode">
+      <option>Cash</option>
+      <option>QRIS</option>
+      <option>Debit</option>
+      <option>E-Wallet</option>
+    </select>
+
+    <div id="qrisBox" class="qris hidden">
+      <h3>Scan QRIS</h3>
+      <img src="{{ url_for('static', filename='assets/Qris.jpg') }}">
+      <button type="button" class="btn" onclick="setPaid()">Saya Sudah Bayar</button>
+      <p id="paidText">Status: Menunggu Pembayaran</p>
+    </div>
+
+    <input type="hidden" name="status_pembayaran" id="statusPembayaran" value="Dibayar di Kasir">
+    <label>Catatan</label>
+    <textarea name="catatan"></textarea>
+
+    <div class="summary">
+      <div><span>Subtotal</span><b>{{ subtotal|rupiah }}</b></div>
+      <div><span>Diskon</span><b>{{ diskon|rupiah }}</b></div>
+      <div><span>Pajak</span><b>{{ pajak|rupiah }}</b></div>
+      <div class="total"><span>Total</span><b>{{ total|rupiah }}</b></div>
+    </div>
+
+    <input type="hidden" name="subtotal" value="{{ subtotal }}">
+    <input type="hidden" name="diskon" value="{{ diskon }}">
+    <input type="hidden" name="pajak" value="{{ pajak }}">
+    <input type="hidden" name="total" value="{{ total }}">
+    <button class="btn primary full">Simpan Transaksi</button>
+  </div>
+</form>
+
+<script>
+const metode = document.getElementById("metode");
+const qrisBox = document.getElementById("qrisBox");
+const statusInput = document.getElementById("statusPembayaran");
+const paidText = document.getElementById("paidText");
+
+metode.addEventListener("change", function(){
+  if(this.value === "QRIS"){
+    qrisBox.classList.remove("hidden");
+    statusInput.value = "Menunggu Pembayaran";
+    paidText.textContent = "Status: Menunggu Pembayaran";
+  } else {
+    qrisBox.classList.add("hidden");
+    statusInput.value = "Dibayar di Kasir";
+  }
+});
+
+function setPaid(){
+  statusInput.value = "Sudah Dibayar";
+  paidText.textContent = "Status: Sudah Dibayar";
+}
+</script>
+{% endblock %}

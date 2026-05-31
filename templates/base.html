@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>{{ title or "Loop & Latte" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% if session.get("user_id") %}
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">☕</div>
+      <div>
+        <h2>Loop & Latte</h2>
+        <small>{{ session.get("nama") }} • {{ session.get("role")|replace("_"," ")|title }}</small>
+      </div>
+    </div>
+    <nav>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('order') }}">Transaksi</a>
+      {% if session.get("role") in ["super_admin","admin"] %}
+      <a href="{{ url_for('menu_admin') }}">CRUD Menu</a>
+      <a href="{{ url_for('laporan') }}">Laporan</a>
+      {% endif %}
+      {% if session.get("role") == "super_admin" %}
+      <a href="{{ url_for('users') }}">CRUD User</a>
+      {% endif %}
+      <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+  </header>
+  {% endif %}
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

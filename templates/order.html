@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="section-title">
+  <span>Transaksi</span>
+  <h1>Pilih Menu</h1>
+  <p>Masukkan jumlah pada menu yang ingin dipesan, lalu lanjut checkout.</p>
+</div>
+
+<form method="GET" class="search-form glass">
+  <input name="q" value="{{ q or '' }}" placeholder="Cari menu, kategori, atau deskripsi...">
+  <select name="kategori">
+    <option value="all" {% if kategori=='all' %}selected{% endif %}>Semua Kategori</option>
+    <option value="coffee" {% if kategori=='coffee' %}selected{% endif %}>Coffee</option>
+    <option value="noncoffee" {% if kategori=='noncoffee' %}selected{% endif %}>Non Coffee</option>
+    <option value="food" {% if kategori=='food' %}selected{% endif %}>Food</option>
+    <option value="dessert" {% if kategori=='dessert' %}selected{% endif %}>Dessert</option>
+  </select>
+  <button class="btn primary">Cari</button>
+  <a class="btn" href="{{ url_for('order') }}">Reset</a>
+</form>
+
+<form method="POST" action="{{ url_for('checkout') }}">
+  <div class="menu-grid">
+    {% for m in menus %}
+    <article class="menu-card glass">
+      <div class="img-wrap">
+        {% if m.best_seller %}<span class="badge">Best Seller</span>{% endif %}
+        <img src="{{ url_for('static', filename=m.gambar) }}" onerror="this.src='{{ url_for('static', filename='assets/produk-placeholder.jpg') }}'">
+        <span class="rating">★ {{ m.rating }}</span>
+      </div>
+      <div class="menu-info">
+        <small>{{ m.kategori }}</small>
+        <h3>{{ m.nama }}</h3>
+        <p>{{ m.deskripsi }}</p>
+        <div class="meta"><span>⏱ {{ m.estimasi }}</span><b>{{ m.harga|rupiah }}</b></div>
+        <input type="hidden" name="menu_id" value="{{ m.id }}">
+        <label>Jumlah</label>
+        <input type="number" name="qty" value="0" min="0">
+      </div>
+    </article>
+    {% else %}
+    <div class="panel glass">Menu tidak ditemukan.</div>
+    {% endfor %}
+  </div>
+  <button class="floating-submit">Lanjut Checkout</button>
+</form>
+{% endblock %}

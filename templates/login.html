@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="login-page">
+  <div class="login-card glass">
+    <div class="brand center">
+      <div class="logo">☕</div>
+      <div>
+        <h1>Loop & Latte</h1>
+        <small>Premium Cafe System</small>
+      </div>
+    </div>
+    <img class="login-img" src="{{ url_for('static', filename='assets/coffee-cup.jpg') }}" alt="Coffee">
+    <h2>Login</h2>
+    <form method="POST">
+      <label>Username</label>
+      <input name="username" required placeholder="superadmin / admin / user">
+      <label>Password</label>
+      <input name="password" type="password" required placeholder="12345">
+      <button class="btn primary full">Masuk</button>
+    </form>
+    <a href="{{ url_for('register') }}" class="btn full">Register User Biasa</a>
+    <div class="note">
+      <b>Akun demo:</b><br>
+      superadmin / 12345<br>
+      admin / 12345<br>
+      user / 12345
+    </div>
+  </div>
+</section>
+{% endblock %}
